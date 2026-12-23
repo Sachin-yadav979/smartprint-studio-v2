@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartPrint Studio — Xerox & Print Management System V2</title>
+<meta name="description" content="A redesigned print management system with live print preview, smart price calculator, coupon, queue estimate, token receipt, tracking, and kanban operator board.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="SmartPrint Studio home">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M7 8V3h10v5"/><rect x="4" y="8" width="16" height="8" rx="2"/><path d="M7 13h10v8H7z"/><circle cx="17.5" cy="11" r="1"/></svg>
+    </span>
+    <span>SmartPrint <em>Studio</em></span>
+  </a>
+  <nav>
+    <a href="#order">New Order</a>
+    <a href="#track">Track</a>
+    <a href="#board">Operator Board</a>
+    <a href="#prices">Prices</a>
+  </nav>
+  <a class="header-cta" href="#order">Print Now</a>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Campus print desk · Version 2</p>
+    <h1>Print orders,<br>without the <span>queue.</span></h1>
+    <p class="lead">Upload your document details, preview the print style, apply a student coupon, get a token receipt, and track your order from Pending to Delivered.</p>
+    <div class="hero-actions">
+      <a class="primary-btn" href="#order">Start a print order</a>
+      <a class="secondary-btn" href="#board">View operator board</a>
+    </div>
+    <div class="hero-stats">
+      <div><strong id="statOrders">0</strong><small>Total orders</small></div>
+      <div><strong id="statQueue">0</strong><small>In queue</small></div>
+      <div><strong id="statPages">0</strong><small>Pages printed</small></div>
+      <div><strong id="statRevenue">₹0</strong><small>Total amount</small></div>
+    </div>
+  </div>
+
+  <div class="printer-scene" aria-label="Animated printer illustration made with CSS">
+    <div class="scene-badge badge-one">Token SX2-1001</div>
+    <div class="scene-badge badge-two">Ready in 12 min</div>
+    <div class="paper paper-back"></div>
+    <div class="printer">
+      <div class="printer-top"><span></span><span></span><span></span></div>
+      <div class="printer-body">
+        <div class="printer-screen">PRINTING<br><strong>68%</strong></div>
+        <div class="printer-lights"><i></i><i></i><i></i></div>
+      </div>
+      <div class="printer-slot"></div>
+      <div class="printed-sheet">
+        <b>DBMS NOTES</b>
+        <span></span><span></span><span class="short"></span>
+        <div class="sheet-chart"><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="scene-card">
+      <strong>Live queue</strong>
+      <p><span class="dot pending"></span> Pending <b id="miniPending">0</b></p>
+      <p><span class="dot printing"></span> Printing <b id="miniPrinting">0</b></p>
+      <p><span class="dot ready"></span> Ready <b id="miniReady">0</b></p>
+    </div>
+  </div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="marquee-track"><span>PDF PRINTING</span><i>✦</i><span>COLOUR PRINTS</span><i>✦</i><span>SPIRAL BINDING</span><i>✦</i><span>STUDENT10 = 10% OFF</span><i>✦</i><span>LIVE TRACKING</span><i>✦</i><span>URGENT PRINT</span><i>✦</i><span>PDF PRINTING</span><i>✦</i><span>COLOUR PRINTS</span><i>✦</i><span>SPIRAL BINDING</span><i>✦</i><span>STUDENT10 = 10% OFF</span><i>✦</i><span>LIVE TRACKING</span><i>✦</i><span>URGENT PRINT</span><i>✦</i></div></div>
+
+<section class="workspace reveal" id="order">
+  <div class="section-heading">
+    <p>01 · Student order</p>
+    <h2>Build your print order</h2>
+    <span>Preview and price update instantly as you choose options.</span>
+  </div>
+
+  <div class="order-layout">
+    <form class="panel order-form" id="orderForm">
+      <div class="preset-box">
+        <strong>Quick print presets</strong>
+        <div class="preset-row">
+          <button type="button" data-preset="notes">📚 Class Notes</button>
+          <button type="button" data-preset="assignment">📝 Assignment</button>
+          <button type="button" data-preset="report">📘 Project Report</button>
+          <button type="button" data-preset="poster">🌈 Colour Poster</button>
+        </div>
+        <small id="draftStatus">Draft auto-saves while you type.</small>
+      </div>
+      <div class="form-grid">
+        <label>Student name *
+          <input id="studentName" required placeholder="e.g. Sachin Yadav" autocomplete="name">
+        </label>
+        <label>Roll number / class
+          <input id="rollNo" placeholder="e.g. CSE-4A-42">
+        </label>
+        <label>Phone number
+          <input id="phone" type="tel" placeholder="e.g. 9876543210" autocomplete="tel">
+        </label>
+        <label>Pickup time
+          <select id="pickupSlot">
+            <option>As soon as ready</option>
+            <option>Within 30 minutes</option>
+            <option>After 1 hour</option>
+            <option>Evening pickup</option>
+            <option>Tomorrow morning</option>
+          </select>
+        </label>
+        <label class="wide file-field">Document file
+          <input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.doc,.docx,.ppt,.pptx">
+          <small id="fileInfo">No file selected. In this demo, only the file name is saved.</small>
+        </label>
+        <label>Pages *
+          <input id="pages" type="number" min="1" max="1000" value="24" required>
+        </label>
+        <label>Copies *
+          <input id="copies" type="number" min="1" max="100" value="1" required>
+        </label>
+      </div>
+
+      <fieldset>
+        <legend>Print colour</legend>
+        <div class="segmented" id="printTypeGroup">
+          <button type="button" class="active" data-value="bw">Black & White<small>₹2 / page</small></button>
+          <button type="button" data-value="color">Colour<small>₹10 / page</small></button>
+        </div>
+      </fieldset>
+
+      <div class="form-grid">
+        <label>Paper size
+          <select id="paperSize">
+            <option value="A4">A4</option>
+            <option value="A3">A3 · 2× price</option>
+            <option value="Legal">Legal · 1.25× price</option>
+          </select>
+        </label>
+        <label>Orientation
+          <select id="orientation">
+            <option value="portrait">Portrait</option>
+            <option value="landscape">Landscape</option>
+          </select>
+        </label>
+        <label>Side
+          <select id="side">
+            <option value="single">Single side</option>
+            <option value="double">Double side · 10% off</option>
+          </select>
+        </label>
+        <label>Binding
+          <select id="binding">
+            <option value="0">No binding · ₹0</option>
+            <option value="30">Spiral binding · ₹30</option>
+            <option value="60">Hard binding · ₹60</option>
+          </select>
+        </label>
+        <label>Coupon code
+          <input id="coupon" placeholder="Try STUDENT10">
+          <small id="couponMsg">STUDENT10 gives 10% off.</small>
+        </label>
+        <label>Note for operator
+          <input id="note" placeholder="e.g. Print before 4 PM">
+        </label>
+      </div>
+
+      <div class="form-grid extra-grid">
+        <label>Paper stock
+          <select id="paperStock">
+            <option value="1">Normal paper</option>
+            <option value="1.5">Glossy paper · 1.5×</option>
+            <option value="3">Photo paper · 3×</option>
+          </select>
+        </label>
+        <label>Finishing
+          <select id="finishing">
+            <option value="0">No finishing · ₹0</option>
+            <option value="10">Stapling · ₹10</option>
+            <option value="40">Lamination · ₹40</option>
+          </select>
+        </label>
+        <label>Delivery method
+          <select id="deliveryMethod">
+            <option value="0">Pickup from print desk · ₹0</option>
+            <option value="20">Classroom delivery · ₹20</option>
+            <option value="30">Hostel delivery · ₹30</option>
+          </select>
+        </label>
+        <label>Payment method
+          <select id="paymentMethod">
+            <option>Cash at desk</option>
+            <option>UPI</option>
+            <option>Card</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="urgent-row">
+        <span><strong>Urgent print</strong><small>Move ahead in queue · +₹20</small></span>
+        <input id="urgent" type="checkbox">
+        <i aria-hidden="true"></i>
+      </label>
+
+      <button class="submit-btn" type="submit">Place order & generate token</button>
+      <button class="clear-draft-btn" id="clearDraftBtn" type="button">Clear saved draft</button>
+      <div id="successBox" class="success hidden"></div>
+    </form>
+
+    <aside class="preview-column">
+      <div class="panel preview-panel">
+        <div class="panel-title"><span>Live print preview</span><b id="previewMode">A4 · Portrait · B/W</b></div>
+        <div class="preview-stage">
+          <div class="preview-page" id="previewPage">
+            <div class="spiral" id="spiral"></div>
+            <p class="preview-kicker">SMARTPRINT STUDIO</p>
+            <h3 id="previewTitle">Your document</h3>
+            <div class="preview-lines"><span></span><span></span><span></span><span class="short"></span></div>
+            <div class="preview-graphic"><i></i><i></i><i></i><i></i></div>
+            <small id="previewMeta">24 pages · 1 copy · Single side</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel receipt-panel">
+        <div class="panel-title"><span>Price receipt</span><b>Estimate</b></div>
+        <dl class="receipt-lines">
+          <div><dt>Printing</dt><dd id="receiptPrint">₹48</dd></div>
+          <div><dt>Binding</dt><dd id="receiptBinding">₹0</dd></div>
+          <div><dt>Finishing</dt><dd id="receiptFinishing">₹0</dd></div>
+          <div><dt>Delivery</dt><dd id="receiptDelivery">₹0</dd></div>
+          <div><dt>Urgent charge</dt><dd id="receiptUrgent">₹0</dd></div>
+          <div class="discount"><dt>Discount</dt><dd id="receiptDiscount">−₹0</dd></div>
+          <div class="total"><dt>Total payable</dt><dd id="receiptTotal">₹48</dd></div>
+        </dl>
+        <div class="estimate-grid">
+          <div><small>Queue position</small><strong id="queuePosition">#1</strong></div>
+          <div><small>Estimated ready</small><strong id="readyEstimate">5 min</strong></div>
+          <div><small>Total sheets</small><strong id="sheetCount">24</strong></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="track-section reveal" id="track">
+  <div class="section-heading light">
+    <p>02 · Live tracking</p>
+    <h2>Where is my print?</h2>
+    <span>Enter the token from your receipt.</span>
+  </div>
+  <div class="track-card">
+    <div class="track-form">
+      <input id="trackInput" placeholder="Enter token, e.g. SX2-1001">
+      <button id="trackBtn" type="button">Track order</button>
+    </div>
+    <div id="trackResult" class="track-result">Your live status timeline will appear here.</div>
+  </div>
+</section>
+
+<section class="board-section reveal" id="board">
+  <div class="section-heading">
+    <p>03 · Operator workspace</p>
+    <h2>Kanban print board</h2>
+    <span>Move every order through four clear stages.</span>
+  </div>
+  <div class="board-tools">
+    <input id="searchInput" placeholder="Search token, student, file, or roll number...">
+    <button id="demoBtn" type="button">Load demo orders</button>
+    <button id="exportBtn" type="button">Export CSV</button>
+    <button id="clearBtn" type="button" class="danger">Clear all</button>
+  </div>
+  <div class="kanban" id="kanban"></div>
+</section>
+
+
+<section class="analytics-section reveal" id="analytics">
+  <div class="section-heading">
+    <p>04 · Smart insights</p>
+    <h2>Print shop analytics</h2>
+    <span>Live order status, revenue, and recent activity.</span>
+  </div>
+  <div class="analytics-grid">
+    <div class="panel analytics-panel">
+      <div class="panel-title"><span>Orders by status</span><b>Live chart</b></div>
+      <div id="statusChart" class="status-chart"></div>
+    </div>
+    <div class="panel analytics-panel">
+      <div class="panel-title"><span>Recent activity</span><b>Latest first</b></div>
+      <div id="activityLog" class="activity-log"></div>
+    </div>
+  </div>
+</section>
+
+<section class="price-section reveal" id="prices">
+  <div class="section-heading">
+    <p>05 · Transparent pricing</p>
+    <h2>Simple student prices</h2>
+  </div>
+  <div class="price-grid">
+    <article><span>B/W</span><strong>₹2</strong><p>per A4 page</p></article>
+    <article class="featured"><span>COLOUR</span><strong>₹10</strong><p>per A4 page</p></article>
+    <article><span>SPIRAL</span><strong>₹30</strong><p>per copy</p></article>
+    <article><span>STUDENT10</span><strong>10% OFF</strong><p>coupon discount</p></article>
+  </div>
+</section>
+
+
+</main>
+
+<footer>
+  <div class="footer-brand">
+    <strong>SmartPrint Studio V2</strong>
+    <span>Built by Sachin Yadav · B.E. CSE</span>
+    <small>Print smart. Study better. Dream. Code. Create.</small>
+  </div>
+  <nav class="footer-links" aria-label="Footer navigation">
+    <a href="#order">New Order</a>
+    <a href="#track">Track</a>
+    <a href="#board">Operator Board</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#prices">Prices</a>
+  </nav>
+  <div class="footer-social">
+    <strong>Follow Sachin Yadav</strong>
+    <div class="social-row" aria-label="Sachin Yadav social media links">
+    <a class="social-icon-link instagram" href="https://www.instagram.com/sachin_yaddv/" target="_blank" rel="noopener noreferrer" aria-label="Instagram: @sachin_yaddv">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/></svg>
+      <span class="social-tooltip">Instagram</span>
+    </a>
+    <a class="social-icon-link facebook" href="https://www.facebook.com/profile.php?id=100024765443789" target="_blank" rel="noopener noreferrer" aria-label="Facebook: Sachin Yadav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14.2 8.2h2.1V4.9h-2.1c-2.3 0-4.1 1.8-4.1 4.1v2H7.8v3.2h2.3v6.9h3.3v-6.9h2.5l.5-3.2h-3V9.2c0-.6.4-1 .8-1z"/></svg>
+      <span class="social-tooltip">Facebook</span>
+    </a>
+    <a class="social-icon-link linkedin" href="https://www.linkedin.com/in/sachin-yadav-322698309/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn: Sachin Yadav">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><text x="12" y="17" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="900" fill="currentColor">in</text></svg>
+      <span class="social-tooltip">LinkedIn</span>
+    </a>
+    <a class="social-icon-link youtube" href="https://www.youtube.com/@stiky_man1" target="_blank" rel="noopener noreferrer" aria-label="YouTube: @stiky_man1">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5.8" width="19.2" height="12.4" rx="4" fill="currentColor"/><path d="M10 9.3v5.4l4.9-2.7z" fill="#e62117"/></svg>
+      <span class="social-tooltip">YouTube</span>
+    </a>
+    <a class="social-icon-link github" href="https://github.com/Sachin-yadav979" target="_blank" rel="noopener noreferrer" aria-label="GitHub: Sachin-yadav979">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3C5.37.3 0 5.67 0 12.3c0 5.3 3.44 9.8 8.21 11.39.6.11.82-.26.82-.58 0-.29-.01-1.04-.02-2.04-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.23 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.63-5.47 5.92.43.37.81 1.1.81 2.22 0 1.61-.01 2.9-.01 3.29 0 .31.21.69.82.57C20.56 22.1 24 17.6 24 12.3 24 5.67 18.63.3 12 .3z"/></svg>
+      <span class="social-tooltip">GitHub</span>
+    </a>
+  </div>
+  </div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
